@@ -1,0 +1,90 @@
+@import "tailwindcss";
+body{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.prof{
+    width: max-content;
+}
+.done{
+    width: -webkit-fill-available;
+    text-align: end;
+    cursor: pointer;
+}
+.close{
+    font-size: 40px !important;
+}
+
+@layer utilities {
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease-in-out both;
+    }
+  
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+  }
+
+  /* Pink styled Swal modal */
+.swal2-pink {
+  --swal2-confirm-button-background: #ec4899;
+  --swal2-confirm-button-color: white;
+  --swal2-cancel-button-background: #f9fafb;
+  --swal2-cancel-button-color: #6b7280;
+  --swal2-title-color: #be185d;
+  --swal2-text-color: #6b7280;
+  --swal2-icon-color: #ec4899;
+  font-family: 'Inter', sans-serif;
+  border-radius: 1rem;
+}
+
+/* Confirm Button - Pink */
+.swal2-confirm-pink {
+  background-color: #ec4899 !important;
+  color: white !important;
+  border-radius: 8px;
+  padding: 0.6em 1.2em;
+  font-weight: 600;
+}
+
+/* Cancel Button - Gray */
+.swal2-cancel-pink {
+  background-color: #f3f4f6 !important;
+  color: #6b7280 !important;
+  border-radius: 8px;
+  padding: 0.6em 1.2em;
+  font-weight: 600;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.3s ease-out;
+}
+

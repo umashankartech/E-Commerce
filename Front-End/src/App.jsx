@@ -1,27 +1,3 @@
-// import { Route, Routes } from "react-router-dom"
-// import "./global.css"
-// import Home from "./pages/home.jsx"
-// import ProductListing from "./pages/product-listing.jsx"
-// import Signup from "./pages/signup.jsx"
-// import Login from "./pages/login.jsx"
-
-// function App() {
-
-//   return (
-//     <>
-//     <Routes>
-//       <Route path="/" element={<Home/>} />
-//       <Route path="/product-listing" element={<ProductListing/>} />
-//       <Route path="/login" element={<Login/>} />
-//       <Route path="/signup" element={<Signup/>} />
-//     </Routes>
-//     </>
-//   )
-// }
-
-// export default App
-
-
 import { Route, Routes } from "react-router-dom"
 import "./global.css"
 import Home from "./pages/home.jsx"
@@ -35,6 +11,10 @@ import { fetchCartItems } from "./redux/Actions/cartActions.jsx"
 import Cart from "./pages/cart.jsx"
 import SearchDetails from "./pages/search.jsx"
 import Admin from "./pages/admin.jsx"
+import Address from "./pages/address.jsx"
+import Checkout from "./pages/checkout.jsx";
+import Orders from "./pages/orders.jsx";
+import OrderSuccess from "./pages/order-success.jsx";
 
 function App() {
   const dispatch = useDispatch();
@@ -63,6 +43,10 @@ function App() {
       <Route path="/cart" element={<Cart/>} />
       <Route path="/admin" element={<Admin/>} />
       <Route path="/search-details/:query" element={<SearchDetails />} />
+      <Route path="/addresses" element={<Address />} />
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/orders" element={<Orders />} />
+      <Route path="/order-success/:orderId" element={<OrderSuccess />} />
     </Routes>
   );
 }

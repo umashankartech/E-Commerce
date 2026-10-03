@@ -1,10 +1,25 @@
-'use strict';
-const { Model } = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
   class Order extends Model {
     static associate(models) {
-      Order.belongsTo(models.User, { foreignKey: 'userId', as: 'user' });
+      Order.belongsTo(models.User, {
+        foreignKey: "userId",
+        as: "user",
+      });
+
+      Order.hasOne(models.OrderedAddress, {
+        foreignKey: "orderId",
+        as: "orderedAddress",
+        onDelete: "CASCADE",
+      });
+
+      Order.hasMany(models.OrderedItem, {
+        foreignKey: "orderId",
+        as: "orderedItems",
+        onDelete: "CASCADE",
+      });
     }
   }
 
@@ -14,10 +29,10 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         allowNull: false,
         references: {
-          model: 'Users',
-          key: 'id',
+          model: "Users",
+          key: "id",
         },
-        onDelete: 'CASCADE',
+        onDelete: "CASCADE",
       },
       shippingCost: {
         type: DataTypes.FLOAT,
@@ -39,7 +54,22 @@ module.exports = (sequelize, DataTypes) => {
       status: {
         type: DataTypes.STRING,
         allowNull: false,
-        defaultValue: 'onProgress',
+        defaultValue: "onProgress",
+      },
+      paymentStatus: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: "pending",
+      },
+
+      razorpayOrderId: {
+        type: DataTypes.STRING,
+        allowNull: true,
+      },
+
+      razorpayPaymentId: {
+        type: DataTypes.STRING,
+        allowNull: true,
       },
       isActive: {
         type: DataTypes.BOOLEAN,
@@ -48,13 +78,13 @@ module.exports = (sequelize, DataTypes) => {
     },
     {
       sequelize,
-      modelName: 'Order',
+      modelName: "Order",
       hooks: {
         beforeSave: (order) => {
           order.grandTotal = order.price + order.tax + order.shippingCost;
         },
       },
-    }
+    },
   );
 
   return Order;

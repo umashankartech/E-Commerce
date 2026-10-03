@@ -1,53 +1,85 @@
-'use strict';
-const { Model } = require('sequelize');
+"use strict";
+
+const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
   class Address extends Model {
     static associate(models) {
-      // Each Address belongs to one User
-      Address.belongsTo(models.User, { foreignKey: 'userId', as: 'user', onDelete: 'CASCADE' });
+      Address.belongsTo(models.User, {
+        foreignKey: "userId",
+        as: "user",
+        onDelete: "CASCADE",
+      });
     }
   }
 
   Address.init(
     {
+      fullName: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+
+      phoneNumber: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+
       addressLine1: {
         type: DataTypes.STRING,
-        allowNull: true, // Optional
+        allowNull: false,
       },
+
       addressLine2: {
         type: DataTypes.STRING,
-        allowNull: true, // Optional
+        allowNull: true,
       },
+
       landmark: {
         type: DataTypes.STRING,
-        allowNull: true, // Optional
+        allowNull: true,
       },
+
       city: {
         type: DataTypes.STRING,
-        allowNull: true, // Optional
+        allowNull: false,
       },
+
       state: {
         type: DataTypes.STRING,
-        allowNull: true, // Optional
+        allowNull: false,
       },
+
       pincode: {
         type: DataTypes.STRING,
-        allowNull: true, // Optional
+        allowNull: false,
       },
+
+      addressType: {
+        type: DataTypes.ENUM("HOME", "WORK", "OTHER"),
+        allowNull: false,
+        defaultValue: "HOME",
+      },
+
+      isDefault: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+      },
+
       userId: {
         type: DataTypes.INTEGER,
-        allowNull: false, // Required
+        allowNull: false,
         references: {
-          model: 'Users',
-          key: 'id',
+          model: "Users",
+          key: "id",
         },
-        onDelete: 'CASCADE', // If a user is deleted, delete their addresses
+        onDelete: "CASCADE",
       },
     },
     {
       sequelize,
-      modelName: 'Address',
+      modelName: "Address",
       timestamps: true,
     }
   );

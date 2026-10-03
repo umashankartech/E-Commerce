@@ -1,8 +1,8 @@
-'use strict';
+"use strict";
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
-    await queryInterface.createTable('OrderedAddresses', {
+    await queryInterface.createTable("OrderedAddresses", {
       id: {
         allowNull: false,
         autoIncrement: true,
@@ -13,14 +13,13 @@ module.exports = {
         type: Sequelize.INTEGER,
         allowNull: false,
         references: {
-          model: 'Orders',
-          key: 'id',
+          model: "Orders",
+          key: "id",
         },
-        onDelete: 'CASCADE',
+        onDelete: "CASCADE",
       },
       addressLine1: {
         type: Sequelize.STRING,
-        
       },
       addressLine2: {
         type: Sequelize.STRING,
@@ -32,15 +31,12 @@ module.exports = {
       },
       city: {
         type: Sequelize.STRING,
-        
       },
       state: {
         type: Sequelize.STRING,
-        
       },
       pincode: {
         type: Sequelize.STRING,
-        
       },
       createdAt: {
         allowNull: false,
@@ -54,6 +50,6 @@ module.exports = {
   },
 
   async down(queryInterface, Sequelize) {
-    await queryInterface.dropTable('OrderedAddresses');
+    await queryInterface.dropTable("OrderedAddresses");
   },
 };

@@ -7,7 +7,7 @@ import {
   fetchCartSummary,
 } from "../redux/Actions/cartActions";
 import Layout from "../components/Layout";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Container } from "@mui/material";
 import { motion } from "framer-motion";
 import Swal from "sweetalert2";
@@ -15,10 +15,28 @@ import { FaTimes } from "react-icons/fa";
 
 const Cart = () => {
   const dispatch = useDispatch();
-
+  const navigate = useNavigate();
   const { cartItems, total, tax, shippingCharge, grandTotal } = useSelector(
     (state) => state.cart
   );
+
+  const { isAuthenticated } = useSelector(
+  (state) => state.user
+);
+
+
+  const handleProceedToCheckout = () => {
+  if (!isAuthenticated) {
+    navigate("/login", {
+      state: {
+        from: "/checkout",
+      },
+    });
+    return;
+  }
+
+  navigate("/checkout");
+};
 
   useEffect(() => {
     dispatch(fetchCartItems());
@@ -200,9 +218,12 @@ const Cart = () => {
                   </p>
                 </div>
 
-                <button className="w-full bg-pink-600 text-white py-3 cursor-pointer rounded-md text-lg font-semibold hover:bg-pink-700 transition">
-                  Proceed to Checkout
-                </button>
+                  <button
+    onClick={handleProceedToCheckout}
+    className="w-full bg-pink-600 text-white py-3 cursor-pointer rounded-md text-lg font-semibold hover:bg-pink-700 transition"
+  >
+    Proceed to Checkouts
+  </button>
               </motion.div>
             </div>
           )}

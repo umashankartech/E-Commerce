@@ -1,14 +1,14 @@
-'use strict';
-const { Model } = require('sequelize');
+"use strict";
+const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
   class OrderedAddress extends Model {
     static associate(models) {
       // Associate OrderedAddress with Order (One-to-One)
       OrderedAddress.belongsTo(models.Order, {
-        foreignKey: 'orderId',
-        as: 'order',
-        onDelete: 'CASCADE',
+        foreignKey: "orderId",
+        as: "order",
+        onDelete: "CASCADE",
       });
     }
   }
@@ -19,14 +19,22 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         allowNull: false,
         references: {
-          model: 'Orders',
-          key: 'id',
+          model: "Orders",
+          key: "id",
         },
-        onDelete: 'CASCADE',
+        onDelete: "CASCADE",
+      },
+      fullName: {
+        type: DataTypes.STRING,
+        allowNull: false,
+      },
+
+      phoneNumber: {
+        type: DataTypes.STRING,
+        allowNull: false,
       },
       addressLine1: {
         type: DataTypes.STRING,
-        
       },
       addressLine2: {
         type: DataTypes.STRING,
@@ -38,21 +46,18 @@ module.exports = (sequelize, DataTypes) => {
       },
       city: {
         type: DataTypes.STRING,
-        
       },
       state: {
         type: DataTypes.STRING,
-        
       },
       pincode: {
         type: DataTypes.STRING,
-        
       },
     },
     {
       sequelize,
-      modelName: 'OrderedAddress',
-    }
+      modelName: "OrderedAddress",
+    },
   );
 
   return OrderedAddress;

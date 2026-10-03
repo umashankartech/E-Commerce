@@ -31,6 +31,7 @@ const Header = () => {
     });
   };
 
+
   return (
     <>
       <header className="sticky top-0 z-50 h-[100px] shadow-md bg-[#F5F3F1]">
@@ -81,7 +82,7 @@ const Header = () => {
               <div className="cursor-pointer">
                 <Link to="/">
                   <img
-                    src="/images/Logo.svg"
+                    src="/images/Lego.png"
                     alt="logo"
                     className="w-[100px] h-[100px] rounded-full"
                   />
@@ -124,8 +125,14 @@ const Header = () => {
                     {user.isAuthenticated && (
                       <li className="py-2 px-2">Hello {user.name}</li>
                     )}
-                    <li className="py-2 px-2">Orders</li>
-                    <li className="py-2 px-2">Addresses</li>
+                      {user.isAuthenticated && (
+                        <Link to="/orders"><li className="py-2 px-2">Orders</li></Link>
+                      )}
+                    {user.isAuthenticated && (
+                      <Link to="/addresses">
+                        <li className="py-2 px-2">Addresses</li>
+                      </Link>
+                    )}
                     <li className="py-2 px-2">Support</li>
                     <Link to="/admin"><li className="py-2 px-2">Admin</li></Link>
                     {user.isAuthenticated && (
@@ -213,3 +220,4 @@ const Header = () => {
 };
 
 export default Header;
+

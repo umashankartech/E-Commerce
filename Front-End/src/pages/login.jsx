@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { loginUser } from "../redux/Actions/userActions";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import Layout from "../components/Layout";
 import { fetchCartItems } from "../redux/Actions/cartActions";
 import { clearErrors } from "../redux/slices/userSlice";
@@ -9,6 +9,7 @@ import { clearErrors } from "../redux/slices/userSlice";
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+const location = useLocation();
   const { error } = useSelector((state) => state.user);
 
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -44,9 +45,12 @@ const Login = () => {
     const res = await dispatch(loginUser(formData));
 
     if (res.meta.requestStatus === "fulfilled") {
-      await dispatch(fetchCartItems());
-      navigate("/");
-    }
+  await dispatch(fetchCartItems());
+
+  const destination = location.state?.from || "/";
+
+  navigate(destination, { replace: true });
+}
   };
 
   return (

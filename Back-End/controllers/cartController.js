@@ -1,4 +1,12 @@
-const { Product, ProductCost, Pincode, Cart, CartItem } = require("../models");
+const {
+  Product,
+  ProductCost,
+  Pincode,
+  Cart,
+  CartItem,
+  Address,
+} = require("../models");
+const { getCheckoutDetails } = require("../utils/checkouthelper");
 
 const addToCart = async (req, res) => {
   try {
@@ -75,7 +83,8 @@ const addToCart = async (req, res) => {
     // 🔹 Calculate total weight
     const totalWeight = cartItems.reduce(
       (sum, item) => sum + item.quantity * parseFloat(item.weight),
-      0);
+      0,
+    );
 
     // 🔹 Calculate extra weight charge if total weight > 5kg
     // const extraWeightCharge = totalWeight > 5 ? (totalWeight - 5) * pincodeData.extraCostPerKg : 0;
@@ -141,7 +150,7 @@ const getCartItems = async (req, res) => {
 
 const updateCartItem = async (req, res) => {
   try {
-    console.log("called me")
+    console.log("called me");
     const userId = req.userId; // From middleware
     const { productId } = req.params; // Get productId from URL
     const { quantity, weight } = req.body; // Get request data
@@ -195,7 +204,7 @@ const updateCartItem = async (req, res) => {
     // ✅ **Fixed total weight calculation**
     const totalWeight = cartItems.reduce(
       (sum, item) => sum + item.quantity * parseFloat(item.weight),
-      0
+      0,
     );
 
     // 🔹 Calculate extra weight charge if total weight > 5kg
@@ -274,7 +283,7 @@ const removeCartItem = async (req, res) => {
       // 🔹 Recalculate total weight and cost
       totalWeight = cartItems.reduce(
         (sum, item) => sum + item.quantity * parseFloat(item.weight),
-        0
+        0,
       );
       totalCost = cartItems.reduce((sum, item) => sum + item.totalCost, 0);
 
@@ -346,10 +355,47 @@ const getCartSummary = async (req, res) => {
   }
 };
 
+const validateCheckout = async (req, res) => {
+  try {
+    const userId = req.userId;
+    const { addressId } = req.body;
+
+    if (!addressId) {
+      return res.status(400).json({
+        message: "Address is required.",
+      });
+    }
+
+    const result = await getCheckoutDetails(userId, addressId);
+
+    if (result.error) {
+      return res.status(result.error.status).json({
+        message: result.error.message,
+        ...(result.error.unavailableItems && {
+          unavailableItems: result.error.unavailableItems,
+        }),
+      });
+    }
+
+    return res.status(200).json({
+      message: "Checkout validated successfully.",
+      address: result.address,
+      summary: result.summary,
+    });
+  } catch (error) {
+    console.error("Error validating checkout:", error);
+
+    return res.status(500).json({
+      message: "An error occurred while validating checkout.",
+    });
+  }
+};
+
 module.exports = {
   getCartItems,
   addToCart,
   updateCartItem,
   removeCartItem,
   getCartSummary,
+  validateCheckout,
 };
